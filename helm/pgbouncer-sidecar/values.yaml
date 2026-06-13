@@ -1,0 +1,51 @@
+pgbouncer:
+  image:
+    repository: bitnami/pgbouncer
+    tag: "1.22.1"
+    pullPolicy: IfNotPresent
+
+  # Pool configuration
+  poolMode: transaction        # transaction | session | statement
+  maxClientConn: 1000
+  defaultPoolSize: 20
+  minPoolSize: 5
+  reservePoolSize: 5
+  reservePoolTimeout: 3
+  serverIdleTimeout: 600
+  clientIdleTimeout: 0
+  maxDbConnections: 0          # 0 = unlimited (per pool)
+
+  # Listening address inside the pod
+  listenAddr: "127.0.0.1"
+  listenPort: 5432
+
+  # Admin interface (for pgbouncer SHOW STATS etc)
+  adminUser: pgbouncer_admin
+  adminDatabase: pgbouncer
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+  # Log settings
+  logConnections: 0
+  logDisconnections: 0
+  logPoolerErrors: 1
+  verboseLevel: 0
+
+# Database connection (pulled from a Kubernetes Secret)
+database:
+  secretName: rds-credentials   # must contain: host, port, dbname, user, password
+  hostKey: host
+  portKey: port
+  nameKey: dbname
+  userKey: username
+  passwordKey: password
+
+# If true, render a PodDisruptionBudget for the parent deployment
+pdb:
+  enabled: false
