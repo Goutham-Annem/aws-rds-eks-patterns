@@ -1,0 +1,15 @@
+apiVersion: v2
+name: pgbouncer-sidecar
+description: Injects a PgBouncer connection pooler as a sidecar into EKS deployments
+type: application
+version: 0.3.1
+appVersion: "1.22.1"
+keywords:
+  - pgbouncer
+  - postgresql
+  - rds
+  - connection-pooling
+  - eks
+maintainers:
+  - name: Goutham Annem
+    url: https://github.com/Goutham-Annem
